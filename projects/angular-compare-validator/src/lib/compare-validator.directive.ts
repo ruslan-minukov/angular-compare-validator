@@ -1,14 +1,14 @@
 ﻿import { Directive, Input } from '@angular/core';
-import { Validator, AbstractControl, NG_VALIDATORS } from '@angular/forms';
+import { AbstractControl, NG_VALIDATORS, Validator } from '@angular/forms';
 
 @Directive({
-    selector: '[compareEqual]',
-    providers: [{ provide: NG_VALIDATORS, useExisting: CompareValidatorDirective, multi: true }]
+  selector: '[compareEqual]',
+  providers: [{ provide: NG_VALIDATORS, useExisting: CompareValidatorDirective, multi: true }]
 })
 export class CompareValidatorDirective implements Validator {
 
     private _valueToCompare: any;
-    private onNotifyValueChange: () => void;
+    private onNotifyValueChange: (() => void) = () => {};
     @Input('compareEqual')
     set valueToCompare(value: any) {
         if (value !== this._valueToCompare) {
@@ -24,7 +24,7 @@ export class CompareValidatorDirective implements Validator {
         this.onNotifyValueChange = fn;
     }
 
-    validate(control: AbstractControl): { [key: string]: any } {
+    validate(control: AbstractControl): { [key: string]: any } | null {
         if (this._valueToCompare == null && control.value == null) {
             // Not producing an error if both values are null 
             return null;

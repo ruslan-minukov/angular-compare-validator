@@ -15,11 +15,11 @@ Install via npm
 ### Include the directive in your app.module.ts
 
 ``` TypeScript
-import { CompareValidatorModule } from 'angular-compare-validator';
+import { CompareValidatorDirective } from 'angular-compare-validator';
 
 @NgModule({
     imports: [
-        CompareValidatorModule
+        CompareValidatorDirective
     ]
 })
 export class AppModule {
